@@ -1,0 +1,27 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+.carrusel{position:relative;width:80%;max-width:600px;margin:60px auto;overflow:hidden;border-radius:10px}
+.imgs{display:flex;transition:.5s}
+.imgs img{width:100%}
+.b{position:absolute;top:50%;transform:translateY(-50%);background:#0008;color:#fff;border:0;padding:8px;cursor:pointer}
+.i{left:5px}.d{right:5px}
+</style>
+<body>
+<div class="carrusel">
+ <div class="imgs" id="imgs">
+  <img src="https://cdn-images.farfetch-contents.com/29/05/60/66/29056066_58481480_1000.jpg">
+  <img src="https://cdn-images.farfetch-contents.com/22/45/56/50/22455650_52381664_1000.jpg">
+  <img src="https://cdn-images.farfetch-contents.com/13/60/11/73/13601173_16384350_1000.jpg">
+  <img src="https://cdn-images.farfetch-contents.com/25/29/37/24/25293724_58492500_1000.jpg">
+ </div>
+ <button class="b i" onclick="ant()">&#10094;</button>
+ <button class="b d" onclick="sig()">&#10095;</button>
+</div>
+<script>
+let n=0,m=document.getElementById("imgs"),t=m.children.length;
+function ver(){m.style.transform=`translateX(-${n*100}%)`}
+function sig(){n=(n+1)%t;ver()}
+function ant(){n=(n-1+t)%t;ver()}
+setInterval(sig,3000);
+</script>
+</body>
